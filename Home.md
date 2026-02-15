@@ -11,7 +11,7 @@ This guide describes how to create, edit, and apply form variants for a content 
 ## 1) Create a variant
 
 1. Go to **Administration → Structure → Content types**.
-2. For the target content type, open the vforms page (Manage form variants).
+2. For the target content type, open the Variant forms page.
 3. Click **Add variant**.
 4. Enter:
    - **Label** (human readable)
