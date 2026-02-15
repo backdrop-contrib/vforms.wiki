@@ -35,9 +35,9 @@ Notes:
 
 ## 3) Create groups and move fields into them
 
-1. On the variant edit page, use **Create group** (footer action).
-2. Provide a group label and save/confirm.
-3. A group row appears in the table.
+1. On the variant edit page, use **Create group** (header action).
+2. A group row appears in the table.
+3. The group name (fieldset anchor) may be typed into the group header.
 4. Drag fields into the group; grouped items become children of that group row.
 5. Drag the entire group row to reposition it; children move with it.
 
@@ -54,7 +54,57 @@ Each group header row contains an inline radio control:
 
 This affects how the group is rendered on the actual node edit form.
 
-## 4) Using a variant on node forms
+### Ungrouped sections
+
+You may intersperse grouped and ungrouped fields by adding additional ungrouped sections.
+These may be clicked up and down the list.
+
+## 4) Views integration
+
+vforms adds a Views field that creates an **Edit** link targeting a specific **form variant** 
+(optionally opening in a jQuery UI dialog).
+
+### Add the field to a View
+
+1. Edit your View (base table should be **Content / Node**).
+2. **Add field**
+3. Search for and add: **Form variant edit link**  
+   (This is provided by vforms; it appears under the Node table fields.)
+
+### Configure the field
+
+In the field settings you will see a **Form variant settings** fieldset:
+
+- **Form variant**
+  - If your View is restricted to a **single content type** (via a “Content: Type” filter), 
+this is a **dropdown** listing the variants available for that type (including `Default`).
+  - If your View can show **multiple content types**, the UI switches to:
+    - **Form variant (global fallback)** (text field, variant machine key)
+    - **Variants per content type** (optional per-type overrides)
+
+- **Open in modal dialog**
+  - When enabled, the link opens the node edit form (for the chosen variant) in a **draggable, 
+resizable** dialog using Backdrop’s AJAX dialog.
+
+- **Dialog width**
+  - Width in pixels (only shown when modal is enabled).
+
+### Link text / icon behavior
+
+The “Text to display” supports an icon placeholder:
+
+- Leave it blank to display **only** a pencil icon.
+- Use `%` inside text to embed the icon, e.g. `Edit %`
+- Use either `\%` or `%%` for a literal percent sign.
+
+### Behavior notes
+
+- The link respects node update access (it will not render if the user cannot edit the node).
+- The link includes a `destination` query so returning to the View after save/cancel works as expected.
+- Debugging: adding `?mf_debug=1` to the page URL enables watchdog debug logging for variant detection 
+in the Views handler.
+
+## 5) Using a variant on node forms
 
 How a variant is selected depends on your site workflow and how you link to forms. Common approaches:
 
